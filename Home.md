@@ -25,6 +25,8 @@ solution worked at my end. -->
 
 step4: setting up library    
 `ng generate library base-lib --prefix=base --style=scss --skipTests=true`    
+Unknown option: '--style'    
+Unknown option: '--skipTests'    
 if you face --style and --skipTests as unknown options then remove those flags and try creating lib again.   
 
 step4: generating base-app under projects    
