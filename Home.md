@@ -12,5 +12,6 @@ Git ignore: false // angular provides its own gitignore file
 license: MIT(as per your choice)
 
 step3: setting up base-project for application    
-`ng new base-project`
-
+`ng new base-project --createApplication=false --skipTests=true --style=scss --routing=true --minimal=false --directory=./`    
+in above command we are using base-project as shell/base folder name. The developer can have any name of his/her choice.
+we have --directory flag to create new project under repo without creating another folder.
