@@ -42,4 +42,10 @@ whenever you want to build use `ng build --project=base-app --prod` command for 
 
 step7: Library schematics for specifying styleext=scss and ignoring spec file generation    
 since -style=scss and --skipTests=true flags didn't worked while generating library and there were no schematics generated in angular.json under lib configs so we are copy pasting schematics from showcase-app to lib configs.
- 
+`      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }`    
+
+TO DO: Adding npmrc file contents and node-sass file in enterprise level, setting up proxy.config.ts
+
