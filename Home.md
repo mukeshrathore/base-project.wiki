@@ -24,13 +24,13 @@ solution worked at my end. -->
 3. npm install // to install node-modules again
 
 step4: setting up library    
-`ng generate library base-lib --prefix=base --style=scss --skipTests=true`    
+`ng generate library base-lib --style=scss --skipTests=true`    
 Unknown option: '--style'    
 Unknown option: '--skipTests'    
-if you face --style and --skipTests as unknown options then remove those flags and try creating lib again.   
+if you face --style and --skipTests as unknown options then remove those flags and try creating lib again. by default prefix is 'lib' you can add custom prefix with `--prefix` flag.   
 
 step4: generating base-app under projects    
-`ng generate application base-app --prefix=app --routing=true --style=scss`    
+`ng generate application base-app --routing=true --style=scss`    
 use the above command to generate base-app along side of base-lib. `--skipTests=true` flag can be added if project requirement is to skip unit testing of application.   
 
 step5: building library under watch mode    
