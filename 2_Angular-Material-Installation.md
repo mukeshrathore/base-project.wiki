@@ -36,7 +36,7 @@ use below command to serve the base-app application
 --port flag used to run the application on specific port if default port (4200) is already occupied by another application.
     
 ##importing lib module in base-app
-No need to import other modules or component in app.modules.ts just mention 'NgLibModule' in imports array after 'BrowserAnimationsModule' under app.module.ts. Your statement will be `import {NgLibModule} from 'ng-lib'`   
+No need to import other modules or component in app.modules.ts just mention 'NgLibModule' in imports array after 'BrowserAnimationsModule' under app.module.ts. Your statement will be `import {MaterialModule,LibModule} from 'lib'`   
 Please note we are using 'ng-lib' as library name and its path as it is. we don't have to mention any relative path.
 
 ## using mat-button in application component
