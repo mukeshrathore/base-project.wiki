@@ -22,6 +22,12 @@ in our case, we are mentioning 'MatButtonModule' under import and exports in sha
 ##Build Lib
 build the lib using command along with --watch flag. Please note we are running build command from lib folder otherwise use -- project flag in case you are outside of lib folder `ng build --watch`
 
+if you are getting error like `error NG3001: Unsupported private class MaterialModule. This class is visible to consumers via LibModule -> MaterialModule, but is not exported from the top-level library entrypoint.` then please export you module through public-api.ts. 
+
+Please note If you exported any service, module or component, etc in NgModule make sure to include them in public_api.ts or else angular 9 will through error now.
+
+
+
 ## serve base-app
 use below command to serve the base-app application    
 `ng serve --project=base-app -o --port=4201`   
