@@ -1,6 +1,5 @@
-Welcome to the base-project wiki!
+Reference link: [Basic Angular-cli installation Guide](https://www.npmjs.com/package/@angular/cli#installation)   
 
-Reference link: [Basic Angular-cli installation Guide](https://www.npmjs.com/package/@angular/cli#installation)
 we are currently installing angular version 9.1. we can update our app using `ng update`
     
 ##Reference for learning Angular
