@@ -14,7 +14,7 @@ please note we are using 9.2 to have compliance with installation of angular app
 adding cdk and material as peerDependency to lib  "@angular/cdk": "^9.2.0", "@angular/material": "^9.2.0"
 
 ## creating shared modules for angular material
-`ng g m shared` -- creating shared module under lib project.
+`ng g m material` -- creating material module under lib project where all modules related to material components are imported. and then material module is imported and exported from lib module.
 
 ## import and export any material module in shared module under library
 in our case, we are mentioning 'MatButtonModule' under import and exports in shared module. Please note mentioning imported module in exports is very much required if you want to use 'MatButtonModule' in base-app    
