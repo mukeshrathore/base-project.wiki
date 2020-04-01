@@ -1,5 +1,5 @@
 To install angular Material, we will first install it in app and then declare it in lib peer dependencies.   
-##installing angular material in app
+## installing angular material in app
 `ng add @angular/material --project=base-app`    
 please note here we are specifying version number same as angular core in package.json under base-app
 below are some of the configs asked by npm tool while adding angular material   
