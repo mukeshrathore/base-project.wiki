@@ -16,4 +16,26 @@ adding cdk and material as peerDependency to lib  "@angular/cdk": "^9.2.0", "@an
 ## creating shared modules for angular material
 `ng g m shared` -- creating shared module under lib project.
 
+## import and export any material module in shared module under library
+in our case, we are mentioning 'MatButtonModule' under import and exports in shared module. Please note mentioning imported module in exports is very much required if you want to use 'MatButtonModule' in base-app    
+
+##Build Lib
+build the lib using command along with --watch flag. Please note we are running build command from lib folder otherwise use -- project flag in case you are outside of lib folder `ng build --watch`
+
+## serve base-app
+use below command to serve the base-app application    
+`ng serve --project=base-app -o --port=4201`   
+-o flag indicates that application will open in browser after compilation   
+--project flag indicates specific project which needs to be served in case your base-app is already running and you want to serve another project then try running below command.    
+--port flag used to run the application on specific port if default port (4200) is already occupied by another application.
+    
+##importing lib module in base-app
+No need to import other modules or component in app.modules.ts just mention 'NgLibModule' in imports array after 'BrowserAnimationsModule' under app.module.ts. Your statement will be `import {NgLibModule} from 'ng-lib'`   
+Please note we are using 'ng-lib' as library name and its path as it is. we don't have to mention any relative path.
+
+## using mat-button in application component
+`<button mat-button>Click Me</button>`
+point to note here is we are not importing any material module in app directly but its getting imported from library.
+
+
 
