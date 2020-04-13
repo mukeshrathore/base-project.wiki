@@ -1,8 +1,8 @@
-step1: installing angular cli globally
+Step1: Installing angular CLI globally
 `npm install -g @angular/cli`
 in current case we are installing 9.1.   
     
-step2: creating GitHub repo `file--> New repository`    
+Step2: creating GitHub repo `file--> New repository`    
 name: 'base-project',    
 description:'base project to showcase base-lib and base-app integration and CRUD operation'   
 local path: as per your choice under github folder
