@@ -39,10 +39,18 @@ use the above command to generate base-app along side of base-lib. `--skipTests=
 `ng build --project=base-lib --watch`    
 Here if we encounter node-sass issue, we can create "node-modules/vendor/win32-x64-64/" folder and place "binding.node" file and start building lib code. Please note "win32-x64-64" name depends on the binding.node file version.
 
-**Step 7:** Building Application    
+**Step 7:** Serving the Application    
+use below command to serve the base-app application    
+`ng serve --project=base-app -o --port=4201 --proxy-config=proxy.conf.json`   
+`-o` flag indicates that application will open in browser after compilation   
+`--project` flag indicates specific project which needs to be served in case your base-app is already running and you want to serve another project then try running above command.    
+`--port` flag used to run the application on specific port if default port (4200) is already occupied by another application.    
+`--proxy-config` Please refer Annexure B for reference
+
+**Step 8:** Building Application    
 For build use `ng build --project=base-app --prod` command for building prod build for application.    
 
-**Step 8:** Library Schematics for specifying styleext=scss and ignoring spec file generation    
+**Step 9:** Library Schematics for specifying styleext=scss and ignoring spec file generation    
 since `-style=scss` and `--skipTests=true` flags didn't worked while generating library and there were no schematics generated in angular.json under lib configs so we are copy pasting schematics from base-app to lib configs.
 `      "schematics": {
         "@schematics/angular:component": {
@@ -83,3 +91,15 @@ I have came across 2 versions of configs:
 After adding `%USERPROFILE%/.npmrc` file, `npm install <package-name>` will install the package through npmrc file configuration.
 
 ## Annexure B: adding proxy.config.ts 
+`--proxy-config` flag is added while serving the application to over come the CORS issue in browser for local development.
+proxy.config.ts contains below information:    
+`
+{
+"_comment":"http://localhost:4201/presentation/userInfo will be redirected to http://localhost:8080/presentation/userInfo",    
+"/presentation/":{     
+"target":"http://localhost:8080/",    
+"secure":false    
+}    
+}
+`
+As per above proxy settings, any url which contains "/presentation/" will be redirected to new url because of this proxy.config settings. so here basically we are doing proxy or ports from 4201 to 8080.
