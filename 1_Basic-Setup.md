@@ -101,5 +101,6 @@ proxy.config.ts contains below information:
 "secure":false    
 }    
 }
-`
+`    
+
 As per above proxy settings, any url which contains "/presentation/" will be redirected to new url because of this proxy.config settings. so here basically we are doing proxy or ports from 4201 to 8080.
