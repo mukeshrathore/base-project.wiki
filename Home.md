@@ -1,13 +1,13 @@
-Reference link: [Basic Angular-cli installation Guide](https://www.npmjs.com/package/@angular/cli#installation)   
-we are currently installing angular version 9.1. we can update our app using `ng update` or refer [angular update Guide](https://update.angular.io/)
+Reference link: [Basic Angular CLI Installation Guide](https://www.npmjs.com/package/@angular/cli#installation)   
+we are currently installing angular version 9.1. we can update our app using `ng update` or refer [Angular Update Guide](https://update.angular.io/)
     
 ## Reference for learning Angular
 * Github - [Github Workflow Guide](https://guides.github.com/introduction/flow/)
 * Typescript - [The Definitive TypeScript Handbook](https://www.freecodecamp.org/news/the-definitive-typescript-handbook/)
 * RXJS -
-    1. [RxJS-a-Simple-Introduction](https://medium.com/@rossbulat/rxjs-a-simple-introduction-32fb48f52a67)   
-    2. [Simple-State-Management](https://dev.to/avatsaev/simple-state-management-in-angular-with-only-services-and-rxjs-41p8)
-    3. [Forkjoin](https://www.learnrxjs.io/learn-rxjs/operators/combination/forkjoin)
+    1. [a Simple Introduction](https://medium.com/@rossbulat/rxjs-a-simple-introduction-32fb48f52a67)   
+    2. [Simple State Management](https://dev.to/avatsaev/simple-state-management-in-angular-with-only-services-and-rxjs-41p8)
+    3. [ForkJoin](https://www.learnrxjs.io/learn-rxjs/operators/combination/forkjoin)
 
 * Angular -
     1. [Architecture in Angular Projects](https://medium.com/@cyrilletuzi/architecture-in-angular-projects-242606567e40)  
