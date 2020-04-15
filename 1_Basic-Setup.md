@@ -1,3 +1,4 @@
+## Basic Setup step-by-step
 Step 1: Installing angular CLI globally
 `npm install -g @angular/cli`
 in current case we are installing 9.1.   
@@ -48,5 +49,37 @@ since `-style=scss` and `--skipTests=true` flags didn't worked while generating 
           "style": "scss"
         }`    
 
-TO DO: Adding npmrc file contents and node-sass file in enterprise level, setting up proxy.config.ts
+TO DO: Adding npmrc file contents and node-sass file in enterprise level, setting up proxy.config.ts    
 
+## Annexure A: .npmrc files (sometimes required for Enterprise level or Network Restricted Environment)    
+Reference : [npmrc config file](https://docs.npmjs.com/configuring-npm/npmrc.html)        
+
+When user don't have enough permission/access to outside network like npm site then .npmrc file comes handy to redirect/proxy URL to user defined path URL like artifactory.      
+npm gets its config settings from the command line, environment variables, and npmrc files.  
+
+npmrc file can be created by following options:    
+Option 1. Create file with the '.npmrc' extension under 'users/<name-of-current-user>/' folder, please note file have only extension and no file name.
+
+Option 2. creating npmrc file using cmd
+`npm config set registry <registry-url-name>` // registry-url-name name could be out-of-network npm registry path or else internal artifactory path. if a user is unable to create a .npmrc file using option 1, then this cmd will allow that user to create a .npmrc file along with registry path url.
+`npm config set email <emailId>` for setting up email in .npmrc file.
+
+Contents of .npmrc file:
+I have came across 2 versions of configs:
+version 1(accessing out-of-network proxy env from restricted environment): 
+* registry=<registry-path> // in case of out-of-network, registry-path is `http://registry.npmjs.org/`
+* proxy=<proxy-path> // proxy path comes handy when user is in network restricted environment. e.g. `http://proxy.company.com:8080/`
+* https-proxy=<https-proxy-path> // this path can be same as proxy-path
+* progress=true
+* strict-ssl=true
+* SASS_BINARY_PATH=<node-sass-binding-node-file-local-path> // e.g. c:\users\<name-of-current-user>\node-sass\win32-x64-64_binding.node. these binding.node files varies depending on node/npm version and can be downloaded from [Github node-sass releases](https://github.com/sass/node-sass/releases)
+
+version 2(network-restricted env having their own source for downloading required artifacts):
+* _auth=<username-password-converted-to-base-64> // using basic authentication
+* email = <emailId>
+* always-auth=true
+* registry=<registry-path>
+* strict-ssl=false
+* SASS_BINARY_PATH=<node-sass-binding-node-file-local-path>
+
+after adding %USERPROFILE%/.npmrc file, `npm install <package-name>` will install the package through npmrc file configuration.
