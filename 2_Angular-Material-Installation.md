@@ -19,23 +19,14 @@ adding cdk and material as peerDependency to lib  "@angular/cdk": "^9.2.0", "@an
 ## import and export any material module in shared module under library
 in our case, we are mentioning 'MatButtonModule' under import and exports in shared module. Please note mentioning imported module in exports is very much required if you want to use 'MatButtonModule' in base-app    
 
-##Build Lib
+## Build Lib
 build the lib using command along with --watch flag. Please note we are running build command from lib folder otherwise use -- project flag in case you are outside of lib folder `ng build --watch`
 
 if you are getting error like `error NG3001: Unsupported private class MaterialModule. This class is visible to consumers via LibModule -> MaterialModule, but is not exported from the top-level library entrypoint.` then please export you module through public-api.ts. 
 
 Please note If you exported any service, module or component, etc in NgModule make sure to include them in public_api.ts or else angular 9 will through error now.
-
-
-
-## serve base-app
-use below command to serve the base-app application    
-`ng serve --project=base-app -o --port=4201`   
--o flag indicates that application will open in browser after compilation   
---project flag indicates specific project which needs to be served in case your base-app is already running and you want to serve another project then try running below command.    
---port flag used to run the application on specific port if default port (4200) is already occupied by another application.
-    
-##importing lib module in base-app
+  
+## importing lib module in base-app    
 No need to import other modules or component in app.modules.ts just mention 'NgLibModule' in imports array after 'BrowserAnimationsModule' under app.module.ts. Your statement will be `import {MaterialModule,LibModule} from 'lib'`   
 Please note we are using 'ng-lib' as library name and its path as it is. we don't have to mention any relative path.
 
