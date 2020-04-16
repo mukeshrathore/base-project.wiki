@@ -91,8 +91,9 @@ I have came across 2 versions of configs:
 After adding `%USERPROFILE%/.npmrc` file, `npm install <package-name>` will install the package through npmrc file configuration.
 
 ## Annexure B: adding proxy.config.ts 
+
 `--proxy-config` flag is added while serving the application to over come the CORS issue in browser for local development.
-proxy.config.ts contains below information:    
+proxy.config.ts is located at the root level of the application and it contains below information:    
 `
 {
 "_comment":"http://localhost:4201/presentation/userInfo will be redirected to http://localhost:8080/presentation/userInfo",    
